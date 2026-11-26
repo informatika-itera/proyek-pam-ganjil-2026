@@ -1,0 +1,48 @@
+{
+  "_catatan": "Pemetaan aturan → halaman docs/aturan dan satu pertanyaan pemicu. Sengaja TANPA resep perbaikan (proposal SATRIA: dosen/umpan balik bertanya balik 'mengapa aturan ini ada?').",
+  "aturan": {
+    "CyclomaticComplexMethod": "kompleksitas",
+    "ComplexCondition": "kompleksitas",
+    "NestedBlockDepth": "kompleksitas",
+    "LongMethod": "ukuran",
+    "LargeClass": "ukuran",
+    "LongParameterList": "ukuran",
+    "TooManyFunctions": "ukuran",
+    "SwallowedException": "exception",
+    "TooGenericExceptionCaught": "exception",
+    "TooGenericExceptionThrown": "exception",
+    "EmptyCatchBlock": "exception",
+    "PrintStackTrace": "exception",
+    "MagicNumber": "angka-ajaib",
+    "presentation-tanpa-data": "presentation-tanpa-data",
+    "domain-murni": "domain-murni",
+    "viewmodel-di-presentation": "viewmodel-di-presentation",
+    "repository-lewat-antarmuka": "repository-lewat-antarmuka"
+  },
+  "kelompok": {
+    "complexity": "kompleksitas",
+    "exceptions": "exception",
+    "empty-blocks": "exception",
+    "format": "format",
+    "style": "gaya",
+    "naming": "gaya",
+    "potential-bugs": "potensi-bug",
+    "coroutines": "potensi-bug",
+    "performance": "gaya"
+  },
+  "halaman": {
+    "kompleksitas": ["Kompleksitas", "Jika anggota tim lain harus menambah satu kasus baru di fungsi ini besok, berapa jalur yang harus ia pahami dulu?"],
+    "ukuran": ["Ukuran fungsi/kelas", "Berapa banyak alasan berbeda yang bisa membuat bagian kode ini harus diubah?"],
+    "exception": ["Penanganan exception", "Ketika ini gagal di HP pengguna, siapa yang akan tahu, dan apa yang ia lihat?"],
+    "angka-ajaib": ["Angka ajaib", "Setahun lagi, apakah pembaca kode ini tahu dari mana angka itu berasal dan kapan boleh diubah?"],
+    "format": ["Format kode", "Mengapa tim profesional menyerahkan format kode ke alat, bukan ke selera masing-masing?"],
+    "gaya": ["Gaya dan penamaan", "Apa yang dikatakan kode ini kepada pembaca yang tidak ikut menulisnya?"],
+    "potensi-bug": ["Potensi bug", "Dalam kondisi apa baris ini berperilaku berbeda dari yang kamu harapkan?"],
+    "presentation-tanpa-data": ["Layar/ViewModel mengakses lapisan data", "Jika sumber data berganti (API ke basis data lokal), berapa banyak layar yang ikut berubah?"],
+    "domain-murni": ["Domain bergantung pada detail teknis", "Bisakah aturan bisnis aplikasimu diuji tanpa jaringan, basis data, atau UI?"],
+    "viewmodel-di-presentation": ["Letak ViewModel", "Apa yang hilang dari kejelasan struktur proyek ketika satu kelas berada di luar lapisannya?"],
+    "repository-lewat-antarmuka": ["Repository tanpa antarmuka", "Bagaimana kamu akan menguji ViewModel tanpa memanggil server sungguhan?"],
+    "coverage": ["Coverage tes", "Bagian mana dari kodemu yang paling kamu takutkan rusak diam-diam, dan apakah bagian itu sudah diuji?"],
+    "unit-test": ["Unit test gagal", "Apakah yang salah kodenya, atau asumsi di dalam tesnya?"]
+  }
+}

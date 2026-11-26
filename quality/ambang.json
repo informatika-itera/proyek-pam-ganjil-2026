@@ -1,0 +1,6 @@
+{
+  "_catatan": "Ambang gate; dinaikkan bertahap per sprint oleh dosen (CODEOWNERS). Gate formatif: tidak masuk nilai.",
+  "detekt_maks": 0,
+  "ktlint_maks": 0,
+  "coverage_baris_min": 0
+}

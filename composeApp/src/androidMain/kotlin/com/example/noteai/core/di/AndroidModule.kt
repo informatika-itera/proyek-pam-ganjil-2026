@@ -12,7 +12,8 @@ import org.koin.dsl.module
  * - DatabaseDriverFactory: untuk SQLDelight driver
  * - DataStoreFactory     : untuk lokasi file preferences
  */
-val androidModule = module {
-    single { DatabaseDriverFactory(androidContext()) }
-    single { DataStoreFactory(androidContext()) }
-}
+val androidModule =
+    module {
+        single { DatabaseDriverFactory(androidContext()) }
+        single { DataStoreFactory(androidContext()) }
+    }

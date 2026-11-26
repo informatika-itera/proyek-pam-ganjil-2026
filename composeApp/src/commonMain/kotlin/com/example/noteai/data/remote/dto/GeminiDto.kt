@@ -12,15 +12,10 @@ data class GeminiRequest(
 )
 
 @Serializable
-data class GeminiContent(
-    val parts: List<GeminiPart>,
-    val role: String = "user"
-)
+data class GeminiContent(val parts: List<GeminiPart>, val role: String = "user")
 
 @Serializable
-data class GeminiPart(
-    val text: String
-)
+data class GeminiPart(val text: String)
 
 @Serializable
 data class GenerationConfig(
@@ -31,10 +26,7 @@ data class GenerationConfig(
 )
 
 @Serializable
-data class SafetySetting(
-    val category: String,
-    val threshold: String
-)
+data class SafetySetting(val category: String, val threshold: String)
 
 // ==================== RESPONSE ====================
 
@@ -54,38 +46,27 @@ data class GeminiCandidate(
 )
 
 @Serializable
-data class SafetyRating(
-    val category: String,
-    val probability: String
-)
+data class SafetyRating(val category: String, val probability: String)
 
 @Serializable
-data class PromptFeedback(
-    val safetyRatings: List<SafetyRating>? = null,
-    val blockReason: String? = null
-)
+data class PromptFeedback(val safetyRatings: List<SafetyRating>? = null, val blockReason: String? = null)
 
 @Serializable
-data class GeminiError(
-    val code: Int,
-    val message: String,
-    val status: String
-)
+data class GeminiError(val code: Int, val message: String, val status: String)
 
 // ==================== HELPER EXTENSIONS ====================
 
-fun GeminiResponse.getTextContent(): String? {
-    return candidates?.firstOrNull()?.content?.parts?.firstOrNull()?.text
-}
+fun GeminiResponse.getTextContent(): String? = candidates
+    ?.firstOrNull()
+    ?.content
+    ?.parts
+    ?.firstOrNull()
+    ?.text
 
-fun GeminiResponse.isBlocked(): Boolean {
-    return promptFeedback?.blockReason != null
-}
+fun GeminiResponse.isBlocked(): Boolean = promptFeedback?.blockReason != null
 
-fun GeminiResponse.getErrorMessage(): String? {
-    return error?.message ?: if (isBlocked()) {
-        "Konten diblokir: ${promptFeedback?.blockReason}"
-    } else {
-        null
-    }
+fun GeminiResponse.getErrorMessage(): String? = error?.message ?: if (isBlocked()) {
+    "Konten diblokir: ${promptFeedback?.blockReason}"
+} else {
+    null
 }

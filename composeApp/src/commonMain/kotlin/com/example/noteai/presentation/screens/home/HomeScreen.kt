@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -66,14 +65,15 @@ fun HomeScreen(
     val currentSortBy by viewModel.sortBy.collectAsStateWithLifecycle()
     var showSearch by remember { mutableStateOf(false) }
     var showSortMenu by remember { mutableStateOf(false) }
-    
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { 
+                title = {
                     if (showSearch) {
                         SearchField(
-                            query = when (val state = uiState) {
+                            query =
+                            when (val state = uiState) {
                                 is HomeUiState.Success -> state.query
                                 is HomeUiState.Empty -> state.query
                                 else -> ""
@@ -93,22 +93,22 @@ fun HomeScreen(
                         IconButton(onClick = { showSearch = true }) {
                             Icon(Icons.Default.Search, contentDescription = "Cari")
                         }
-                        
+
                         IconButton(onClick = { showSortMenu = true }) {
                             Icon(Icons.Outlined.Sort, contentDescription = "Urutkan")
                         }
-                        
+
                         SortDropdownMenu(
                             expanded = showSortMenu,
                             currentSortBy = currentSortBy,
-                            onSortSelected = { 
+                            onSortSelected = {
                                 viewModel.onSortByChanged(it)
                                 showSortMenu = false
                             },
                             onDismiss = { showSortMenu = false }
                         )
                     }
-                    
+
                     IconButton(onClick = onNavigateToAI) {
                         Icon(Icons.Outlined.AutoAwesome, contentDescription = "AI Assistant")
                     }
@@ -122,24 +122,26 @@ fun HomeScreen(
         }
     ) { paddingValues ->
         Column(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
             CategoryFilterRow(
-                selectedCategory = when (val state = uiState) {
+                selectedCategory =
+                when (val state = uiState) {
                     is HomeUiState.Success -> state.category
                     is HomeUiState.Empty -> state.category
                     else -> null
                 },
                 onCategorySelected = viewModel::onCategorySelected
             )
-            
+
             when (val state = uiState) {
                 is HomeUiState.Loading -> {
                     LoadingIndicator()
                 }
-                
+
                 is HomeUiState.Success -> {
                     NotesList(
                         notes = state.notes,
@@ -148,15 +150,17 @@ fun HomeScreen(
                         onDeleteClick = viewModel::deleteNote
                     )
                 }
-                
+
                 is HomeUiState.Empty -> {
                     EmptyState(
-                        title = if (state.query.isNotBlank() || state.category != null) {
+                        title =
+                        if (state.query.isNotBlank() || state.category != null) {
                             "Tidak Ditemukan"
                         } else {
                             "Belum Ada Catatan"
                         },
-                        message = if (state.query.isNotBlank() || state.category != null) {
+                        message =
+                        if (state.query.isNotBlank() || state.category != null) {
                             "Coba ubah kata kunci atau filter"
                         } else {
                             "Tap + untuk membuat catatan baru"
@@ -171,7 +175,7 @@ fun HomeScreen(
                         }
                     )
                 }
-                
+
                 is HomeUiState.Error -> {
                     ErrorState(
                         message = state.message,
@@ -184,11 +188,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun SearchField(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    onClear: () -> Unit
-) {
+private fun SearchField(query: String, onQueryChange: (String) -> Unit, onClear: () -> Unit) {
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
@@ -222,7 +222,7 @@ private fun SortDropdownMenu(
     ) {
         NoteSortBy.entries.forEach { sortBy ->
             DropdownMenuItem(
-                text = { 
+                text = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -240,10 +240,7 @@ private fun SortDropdownMenu(
 }
 
 @Composable
-private fun CategoryFilterRow(
-    selectedCategory: NoteCategory?,
-    onCategorySelected: (NoteCategory?) -> Unit
-) {
+private fun CategoryFilterRow(selectedCategory: NoteCategory?, onCategorySelected: (NoteCategory?) -> Unit) {
     LazyRow(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -255,11 +252,11 @@ private fun CategoryFilterRow(
                 label = { Text("Semua") }
             )
         }
-        
+
         items(NoteCategory.entries) { category ->
             FilterChip(
                 selected = selectedCategory == category,
-                onClick = { 
+                onClick = {
                     onCategorySelected(
                         if (selectedCategory == category) null else category
                     )

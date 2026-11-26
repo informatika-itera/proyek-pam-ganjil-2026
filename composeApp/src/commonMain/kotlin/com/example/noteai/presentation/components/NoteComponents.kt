@@ -53,9 +53,10 @@ fun NoteCard(
         targetValue = Color(note.color.hexValue),
         label = "card_bg"
     )
-    
+
     Card(
-        modifier = modifier
+        modifier =
+        modifier
             .fillMaxWidth()
             .clickable { onClick() },
         shape = RoundedCornerShape(12.dp),
@@ -76,7 +77,7 @@ fun NoteCard(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
-                
+
                 Row {
                     IconButton(
                         onClick = onPinClick,
@@ -85,11 +86,15 @@ fun NoteCard(
                         Icon(
                             imageVector = if (note.isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                             contentDescription = if (note.isPinned) "Lepas Pin" else "Pin",
-                            tint = if (note.isPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = if (note.isPinned) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
                             modifier = Modifier.size(18.dp)
                         )
                     }
-                    
+
                     IconButton(
                         onClick = onDeleteClick,
                         modifier = Modifier.size(32.dp)
@@ -103,7 +108,7 @@ fun NoteCard(
                     }
                 }
             }
-            
+
             if (note.content.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
@@ -114,7 +119,7 @@ fun NoteCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            
+
             Spacer(modifier = Modifier.height(8.dp))
             CategoryBadge(category = note.category.displayName)
         }
@@ -122,12 +127,10 @@ fun NoteCard(
 }
 
 @Composable
-fun CategoryBadge(
-    category: String,
-    modifier: Modifier = Modifier
-) {
+fun CategoryBadge(category: String, modifier: Modifier = Modifier) {
     Box(
-        modifier = modifier
+        modifier =
+        modifier
             .clip(RoundedCornerShape(4.dp))
             .background(MaterialTheme.colorScheme.primaryContainer)
             .padding(horizontal = 8.dp, vertical = 2.dp)
@@ -151,31 +154,27 @@ fun LoadingIndicator(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun EmptyState(
-    title: String,
-    message: String,
-    modifier: Modifier = Modifier,
-    icon: @Composable (() -> Unit)? = null
-) {
+fun EmptyState(title: String, message: String, modifier: Modifier = Modifier, icon: @Composable (() -> Unit)? = null) {
     Column(
-        modifier = modifier
+        modifier =
+        modifier
             .fillMaxSize()
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         icon?.invoke()
-        
+
         Spacer(modifier = Modifier.height(16.dp))
-        
+
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurface
         )
-        
+
         Spacer(modifier = Modifier.height(8.dp))
-        
+
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
@@ -185,13 +184,10 @@ fun EmptyState(
 }
 
 @Composable
-fun ErrorState(
-    message: String,
-    onRetry: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
-) {
+fun ErrorState(message: String, onRetry: (() -> Unit)? = null, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
+        modifier =
+        modifier
             .fillMaxSize()
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -202,15 +198,15 @@ fun ErrorState(
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.error
         )
-        
+
         Spacer(modifier = Modifier.height(8.dp))
-        
+
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        
+
         if (onRetry != null) {
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = onRetry) {
@@ -221,11 +217,7 @@ fun ErrorState(
 }
 
 @Composable
-fun ColorPickerRow(
-    selectedColor: NoteColor,
-    onColorSelected: (NoteColor) -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun ColorPickerRow(selectedColor: NoteColor, onColorSelected: (NoteColor) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -236,9 +228,10 @@ fun ColorPickerRow(
                 targetValue = if (isSelected) 1f else 0.6f,
                 label = "color_alpha"
             )
-            
+
             Box(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .size(32.dp)
                     .alpha(alpha)
                     .clip(CircleShape)
@@ -250,7 +243,9 @@ fun ColorPickerRow(
                                 Color.Black.copy(alpha = 0.1f),
                                 CircleShape
                             )
-                        } else Modifier
+                        } else {
+                            Modifier
+                        }
                     )
             )
         }

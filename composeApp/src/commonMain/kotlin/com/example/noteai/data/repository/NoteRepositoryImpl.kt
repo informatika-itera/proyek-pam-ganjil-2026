@@ -17,44 +17,38 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
 
 class NoteRepositoryImpl(private val database: NoteDatabase) : NoteRepository {
-    
     private val queries = database.noteQueries
-    
-    override fun getAllNotes(): Flow<List<Note>> {
-        return queries.getAllNotes()
-            .asFlow()
-            .mapToList(Dispatchers.Default)
-            .map { entities -> entities.toDomainList() }
-    }
-    
-    override fun getPinnedNotes(): Flow<List<Note>> {
-        return queries.getPinnedNotes()
-            .asFlow()
-            .mapToList(Dispatchers.Default)
-            .map { entities -> entities.toDomainList() }
-    }
-    
-    override fun getNotesByCategory(category: NoteCategory): Flow<List<Note>> {
-        return queries.getNotesByCategory(category.name)
-            .asFlow()
-            .mapToList(Dispatchers.Default)
-            .map { entities -> entities.toDomainList() }
-    }
-    
-    override fun searchNotes(query: String): Flow<List<Note>> {
-        return queries.searchNotes(query, query)
-            .asFlow()
-            .mapToList(Dispatchers.Default)
-            .map { entities -> entities.toDomainList() }
-    }
-    
-    override fun getNoteById(id: Long): Flow<Note?> {
-        return queries.getNoteById(id)
-            .asFlow()
-            .mapToOneOrNull(Dispatchers.Default)
-            .map { entity -> entity?.toDomain() }
-    }
-    
+
+    override fun getAllNotes(): Flow<List<Note>> = queries
+        .getAllNotes()
+        .asFlow()
+        .mapToList(Dispatchers.Default)
+        .map { entities -> entities.toDomainList() }
+
+    override fun getPinnedNotes(): Flow<List<Note>> = queries
+        .getPinnedNotes()
+        .asFlow()
+        .mapToList(Dispatchers.Default)
+        .map { entities -> entities.toDomainList() }
+
+    override fun getNotesByCategory(category: NoteCategory): Flow<List<Note>> = queries
+        .getNotesByCategory(category.name)
+        .asFlow()
+        .mapToList(Dispatchers.Default)
+        .map { entities -> entities.toDomainList() }
+
+    override fun searchNotes(query: String): Flow<List<Note>> = queries
+        .searchNotes(query, query)
+        .asFlow()
+        .mapToList(Dispatchers.Default)
+        .map { entities -> entities.toDomainList() }
+
+    override fun getNoteById(id: Long): Flow<Note?> = queries
+        .getNoteById(id)
+        .asFlow()
+        .mapToOneOrNull(Dispatchers.Default)
+        .map { entity -> entity?.toDomain() }
+
     override suspend fun insertNote(note: Note): Long = withContext(Dispatchers.Default) {
         val values = note.toEntityValues()
         queries.insertNote(
@@ -68,7 +62,7 @@ class NoteRepositoryImpl(private val database: NoteDatabase) : NoteRepository {
         )
         queries.lastInsertId().executeAsOne()
     }
-    
+
     override suspend fun updateNote(note: Note) = withContext(Dispatchers.Default) {
         val values = note.toEntityValues()
         queries.updateNote(
@@ -81,18 +75,18 @@ class NoteRepositoryImpl(private val database: NoteDatabase) : NoteRepository {
             updated_at = Clock.System.now().toEpochMilliseconds()
         )
     }
-    
+
     override suspend fun deleteNote(id: Long) = withContext(Dispatchers.Default) {
         queries.deleteNoteById(id)
     }
-    
+
     override suspend fun togglePinNote(id: Long) = withContext(Dispatchers.Default) {
         queries.togglePin(
             id = id,
             updated_at = Clock.System.now().toEpochMilliseconds()
         )
     }
-    
+
     override suspend fun deleteNotes(ids: List<Long>) = withContext(Dispatchers.Default) {
         queries.deleteNotesByIds(ids)
     }

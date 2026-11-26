@@ -1,0 +1,15 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues></ManuallySuppressedIssues>
+  <CurrentIssues>
+    <ID>LongMethod:AIAssistantScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AIAssistantScreen( noteId: Long?, initialText: String?, onNavigateBack: () -&gt; Unit, onApplyResult: ((String) -&gt; Unit)? = null, viewModel: AIAssistantViewModel = koinViewModel() )</ID>
+    <ID>LongMethod:AddNoteScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddNoteScreen( noteId: Long?, onNavigateBack: () -&gt; Unit, onNavigateToAI: (String) -&gt; Unit, viewModel: AddNoteViewModel = koinViewModel() )</ID>
+    <ID>LongMethod:HomeScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HomeScreen( onNavigateToAddNote: () -&gt; Unit, onNavigateToDetail: (Long) -&gt; Unit, onNavigateToAI: () -&gt; Unit, viewModel: HomeViewModel = koinViewModel() )</ID>
+    <ID>LongMethod:NoteComponents.kt$@Composable fun NoteCard( note: Note, onClick: () -&gt; Unit, onPinClick: () -&gt; Unit, onDeleteClick: () -&gt; Unit, modifier: Modifier = Modifier )</ID>
+    <ID>LongMethod:NoteDetailScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun NoteDetailScreen( noteId: Long, onNavigateBack: () -&gt; Unit, onNavigateToEdit: (Long) -&gt; Unit, onShare: (String) -&gt; Unit, viewModel: NoteDetailViewModel = koinViewModel() )</ID>
+    <ID>TooGenericExceptionCaught:Extensions.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HttpClientFactory.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NoteUseCases.kt$DeleteNoteUseCase$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:NoteUseCases.kt$SaveNoteUseCase$e: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>

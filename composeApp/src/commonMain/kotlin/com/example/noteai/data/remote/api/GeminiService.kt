@@ -17,18 +17,14 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
 class GeminiService(private val client: HttpClient) {
-    
     companion object {
         private const val BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
         private const val MODEL = "gemini-2.0-flash"
     }
-    
-    suspend fun generateContent(
-        prompt: String,
-        systemPrompt: String? = null
-    ): Result<String> = runCatching {
+
+    suspend fun generateContent(prompt: String, systemPrompt: String? = null): Result<String> = runCatching {
         val contents = mutableListOf<GeminiContent>()
-        
+
         if (systemPrompt != null) {
             contents.add(
                 GeminiContent(
@@ -43,33 +39,37 @@ class GeminiService(private val client: HttpClient) {
                 )
             )
         }
-        
+
         contents.add(
             GeminiContent(
                 parts = listOf(GeminiPart(text = prompt)),
                 role = "user"
             )
         )
-        
-        val request = GeminiRequest(
-            contents = contents,
-            generationConfig = GenerationConfig(
-                temperature = 0.7,
-                maxOutputTokens = 1000
+
+        val request =
+            GeminiRequest(
+                contents = contents,
+                generationConfig =
+                GenerationConfig(
+                    temperature = 0.7,
+                    maxOutputTokens = 1000
+                )
             )
-        )
-        
-        val response: GeminiResponse = client.post("$BASE_URL/models/$MODEL:generateContent") {
-            contentType(ContentType.Application.Json)
-            parameter("key", ApiConfig.geminiApiKey)
-            setBody(request)
-        }.body()
-        
+
+        val response: GeminiResponse =
+            client
+                .post("$BASE_URL/models/$MODEL:generateContent") {
+                    contentType(ContentType.Application.Json)
+                    parameter("key", ApiConfig.geminiApiKey)
+                    setBody(request)
+                }.body()
+
         response.getErrorMessage()?.let { errorMsg ->
-            throw Exception(errorMsg)
+            throw GeminiException(errorMsg)
         }
-        
-        response.getTextContent() ?: throw Exception("Respons kosong dari AI")
+
+        response.getTextContent() ?: throw GeminiException("Respons kosong dari AI")
     }
 }
 
@@ -78,8 +78,8 @@ class GeminiService(private val client: HttpClient) {
 // ====================
 
 object SystemPrompts {
-    
-    val SUMMARIZER = """
+    val SUMMARIZER =
+        """
         Kamu adalah asisten yang ahli dalam merangkum teks.
         Tugas: Rangkum teks yang diberikan menjadi poin-poin utama yang singkat dan jelas.
         Rules:
@@ -88,9 +88,10 @@ object SystemPrompts {
         - Setiap poin maksimal 1-2 kalimat
         - Fokus pada informasi paling penting
         - Jangan menambahkan informasi yang tidak ada di teks asli
-    """.trimIndent()
-    
-    val IDEA_GENERATOR = """
+        """.trimIndent()
+
+    val IDEA_GENERATOR =
+        """
         Kamu adalah asisten kreatif yang membantu mengembangkan ide.
         Tugas: Berikan 5 ide kreatif berdasarkan topik yang diberikan.
         Rules:
@@ -99,9 +100,10 @@ object SystemPrompts {
         - Setiap ide harus unik dan berbeda
         - Format: nomor diikuti ide (contoh: "1. Ide pertama")
         - Ide harus praktis dan bisa diimplementasikan
-    """.trimIndent()
-    
-    val WRITING_IMPROVER = """
+        """.trimIndent()
+
+    val WRITING_IMPROVER =
+        """
         Kamu adalah editor profesional yang membantu memperbaiki tulisan.
         Tugas: Perbaiki tulisan yang diberikan tanpa mengubah makna aslinya.
         Rules:
@@ -110,9 +112,10 @@ object SystemPrompts {
         - Pertahankan gaya dan tone asli penulis
         - Jangan menambahkan informasi baru
         - Berikan HANYA hasil tulisan yang sudah diperbaiki, tanpa penjelasan
-    """.trimIndent()
-    
-    val TITLE_SUGGESTER = """
+        """.trimIndent()
+
+    val TITLE_SUGGESTER =
+        """
         Kamu adalah asisten yang membantu membuat judul menarik.
         Tugas: Berikan 1 saran judul yang singkat dan menarik berdasarkan konten yang diberikan.
         Rules:
@@ -120,14 +123,18 @@ object SystemPrompts {
         - Judul maksimal 5-7 kata
         - Judul harus mencerminkan isi konten
         - Berikan HANYA judul, tanpa penjelasan atau tanda kutip
-    """.trimIndent()
-    
-    val TRANSLATOR = """
+        """.trimIndent()
+
+    val TRANSLATOR =
+        """
         Kamu adalah penerjemah profesional.
         Tugas: Terjemahkan teks yang diberikan ke bahasa target.
         Rules:
         - Pertahankan makna dan nuansa asli
         - Gunakan bahasa yang natural, bukan literal
         - Berikan HANYA hasil terjemahan, tanpa penjelasan
-    """.trimIndent()
+        """.trimIndent()
 }
+
+/** Galat dari layanan Gemini (pesan error API atau respons kosong). */
+class GeminiException(message: String) : RuntimeException(message)

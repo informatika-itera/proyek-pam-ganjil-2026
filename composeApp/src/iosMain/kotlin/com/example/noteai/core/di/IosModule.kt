@@ -9,10 +9,11 @@ import org.koin.dsl.module
  *
  * Menyediakan dependencies platform yang dipakai di shared modules.
  */
-val iosModule = module {
-    single { DatabaseDriverFactory() }
-    single { DataStoreFactory() }
-}
+val iosModule =
+    module {
+        single { DatabaseDriverFactory() }
+        single { DataStoreFactory() }
+    }
 
 /** Helper untuk dipanggil dari Swift code. */
 fun initKoinIOS() {

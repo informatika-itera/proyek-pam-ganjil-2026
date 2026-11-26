@@ -1,0 +1,62 @@
+# Quality gate (pemicu pembelajaran, proposal SATRIA 2026): detekt, ktlint, Kover, Konsist, unit test.
+# Berjalan untuk setiap PR ke branch kelompok project/*. Formatif: hasilnya tidak masuk nilai.
+# Keamanan: event pull_request (token read-only, tanpa secrets). Komentar ditulis gate-komentar.yml.
+name: gate
+
+on:
+  pull_request:
+    branches: ['project/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pakai aturan gate dari branch tujuan (PR tidak bisa melemahkan gate)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff "$BASE"...HEAD > /tmp/pr.diff || true
+          git checkout "$BASE" -- quality/ build.gradle.kts settings.gradle.kts .editorconfig
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Jalankan pemeriksaan
+        # --continue: semua alat tetap jalan walau satu gagal, agar umpan balik lengkap dalam satu putaran.
+        run: ./gradlew --continue detekt ktlintCheck testDebugUnitTest koverXmlReportDebug :quality:konsist:test
+        continue-on-error: true
+
+      - name: Ringkas hasil
+        id: ringkas
+        run: |
+          mkdir -p gate-hasil
+          python3 quality/ringkas.py . gate-hasil/hasil.json /tmp/pr.diff | tee gate-hasil/status.txt
+          echo "${{ github.event.pull_request.number }}" > gate-hasil/pr.txt
+          echo "${{ github.event.pull_request.head.sha }}" > gate-hasil/sha.txt
+          python3 quality/komentar.py gate-hasil/hasil.json "https://github.com/${{ github.repository }}/blob/${{ github.event.repository.default_branch }}/docs/aturan" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-hasil
+          path: gate-hasil/
+          retention-days: 30
+
+      - name: Status gate
+        run: grep -q '^LOLOS' gate-hasil/status.txt

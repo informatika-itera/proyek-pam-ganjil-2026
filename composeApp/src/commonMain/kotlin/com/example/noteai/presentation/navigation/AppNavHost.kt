@@ -13,12 +13,9 @@ import com.example.noteai.presentation.screens.detail.NoteDetailScreen
 import com.example.noteai.presentation.screens.home.HomeScreen
 
 @Composable
-fun AppNavHost(
-    navController: NavHostController = rememberNavController(),
-    modifier: Modifier = Modifier
-) {
+fun AppNavHost(navController: NavHostController = rememberNavController(), modifier: Modifier = Modifier) {
     val navigationActions = createNavigationActions(navController)
-    
+
     NavHost(
         navController = navController,
         startDestination = Route.Home,
@@ -31,7 +28,7 @@ fun AppNavHost(
                 onNavigateToAI = { navigationActions.navigateToAIAssistant() }
             )
         }
-        
+
         composable<Route.AddNote> { backStackEntry ->
             val route: Route.AddNote = backStackEntry.toRoute()
             AddNoteScreen(
@@ -45,7 +42,7 @@ fun AppNavHost(
                 }
             )
         }
-        
+
         composable<Route.NoteDetail> { backStackEntry ->
             val route: Route.NoteDetail = backStackEntry.toRoute()
             NoteDetailScreen(
@@ -55,7 +52,7 @@ fun AppNavHost(
                 onShare = { _ -> }
             )
         }
-        
+
         composable<Route.AIAssistant> { backStackEntry ->
             val route: Route.AIAssistant = backStackEntry.toRoute()
             AIAssistantScreen(
@@ -68,28 +65,26 @@ fun AppNavHost(
     }
 }
 
-private fun createNavigationActions(navController: NavHostController): NavigationActions {
-    return object : NavigationActions {
-        override fun navigateToHome() {
-            navController.navigate(Route.Home) {
-                popUpTo(Route.Home) { inclusive = true }
-            }
+private fun createNavigationActions(navController: NavHostController): NavigationActions = object : NavigationActions {
+    override fun navigateToHome() {
+        navController.navigate(Route.Home) {
+            popUpTo(Route.Home) { inclusive = true }
         }
-        
-        override fun navigateToAddNote(noteId: Long?) {
-            navController.navigate(Route.AddNote(noteId))
-        }
-        
-        override fun navigateToNoteDetail(noteId: Long) {
-            navController.navigate(Route.NoteDetail(noteId))
-        }
-        
-        override fun navigateToAIAssistant(noteId: Long?, initialText: String?) {
-            navController.navigate(Route.AIAssistant(noteId, initialText))
-        }
+    }
 
-        override fun navigateBack() {
-            navController.popBackStack()
-        }
+    override fun navigateToAddNote(noteId: Long?) {
+        navController.navigate(Route.AddNote(noteId))
+    }
+
+    override fun navigateToNoteDetail(noteId: Long) {
+        navController.navigate(Route.NoteDetail(noteId))
+    }
+
+    override fun navigateToAIAssistant(noteId: Long?, initialText: String?) {
+        navController.navigate(Route.AIAssistant(noteId, initialText))
+    }
+
+    override fun navigateBack() {
+        navController.popBackStack()
     }
 }

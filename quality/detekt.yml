@@ -1,0 +1,72 @@
+# Quality gate IF25-22017 — aturan maintainability (dikunci; perubahan lewat CODEOWNERS/dosen).
+# Dibangun di atas konfigurasi bawaan detekt 1.23.x (buildUponDefaultConfig = true); hanya penyesuaian di bawah.
+# Fokus sesuai proposal SATRIA (Tabel 1, Tabel 12): kompleksitas, fungsi/kelas terlalu panjang,
+# exception ditelan/catch kosong. Gate bersifat formatif: temuan adalah pemicu refleksi, bukan nilai.
+
+config:
+  validation: true
+  warningsAsErrors: false
+
+complexity:
+  CyclomaticComplexMethod:
+    threshold: 15
+    ignoreSimpleWhenEntries: true
+  LongMethod:
+    threshold: 60
+  LongParameterList:
+    functionThreshold: 6
+    constructorThreshold: 7
+    ignoreDefaultParameters: true
+    # Composable lazim menerima banyak parameter tampilan (modifier, warna, callback).
+    ignoreAnnotated: ['Composable']
+  LargeClass:
+    threshold: 600
+  TooManyFunctions:
+    thresholdInFiles: 15
+    thresholdInClasses: 15
+    thresholdInInterfaces: 12
+    ignorePrivate: true
+  NestedBlockDepth:
+    threshold: 4
+  ComplexCondition:
+    threshold: 4
+
+exceptions:
+  active: true
+  SwallowedException:
+    active: true
+  TooGenericExceptionCaught:
+    active: true
+  TooGenericExceptionThrown:
+    active: true
+  PrintStackTrace:
+    active: true
+
+empty-blocks:
+  EmptyCatchBlock:
+    active: true
+    allowedExceptionNameRegex: '^(_|(ignore|expected).*)'
+
+naming:
+  MatchingDeclarationName:
+    # Berkas actual KMP (Nama.android.kt / Nama.ios.kt) memang tidak sama persis dengan nama deklarasinya.
+    excludes: ['**/androidMain/**', '**/iosMain/**']
+  FunctionNaming:
+    # Fungsi @Composable memakai PascalCase sesuai konvensi Compose.
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    # Nilai dp/sp/warna di UI, nilai enum (mis. kode warna), dan angka di tes bukan "angka ajaib".
+    ignoreAnnotated: ['Composable', 'Preview']
+    ignoreEnums: true
+    excludes: ['**/commonTest/**', '**/androidUnitTest/**', '**/theme/**']
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated: ['Preview']
+  ForbiddenComment:
+    active: false
+  WildcardImport:
+    active: true
+  ReturnCount:
+    max: 3

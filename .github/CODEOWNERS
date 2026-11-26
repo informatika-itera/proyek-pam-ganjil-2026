@@ -1,0 +1,7 @@
+# Konfigurasi quality gate dan CI dikunci: perubahan wajib disetujui pengajar.
+/quality/                  @informatika-itera/pengajar-if25-22017
+/.github/                  @informatika-itera/pengajar-if25-22017
+/build.gradle.kts          @informatika-itera/pengajar-if25-22017
+/settings.gradle.kts       @informatika-itera/pengajar-if25-22017
+/gradle/wrapper/           @informatika-itera/pengajar-if25-22017
+/.editorconfig             @informatika-itera/pengajar-if25-22017

@@ -10,7 +10,7 @@ import kotlinx.datetime.toLocalDateTime
 fun Instant.formatToDisplay(): String {
     val dateTime = this.toLocalDateTime(TimeZone.currentSystemDefault())
     return "${dateTime.dayOfMonth}/${dateTime.monthNumber}/${dateTime.year} " +
-            "${dateTime.hour.toString().padStart(2, '0')}:${dateTime.minute.toString().padStart(2, '0')}"
+        "${dateTime.hour.toString().padStart(2, '0')}:${dateTime.minute.toString().padStart(2, '0')}"
 }
 
 fun Instant.formatDateOnly(): String {
@@ -25,17 +25,15 @@ fun Instant.formatTimeOnly(): String {
 
 // ==================== STRING EXTENSIONS ====================
 
-fun String.truncate(maxLength: Int): String {
-    return if (this.length > maxLength) {
-        this.take(maxLength - 3) + "..."
-    } else {
-        this
-    }
+private const val ELLIPSIS = "..."
+
+fun String.truncate(maxLength: Int): String = if (this.length > maxLength) {
+    this.take(maxLength - ELLIPSIS.length) + ELLIPSIS
+} else {
+    this
 }
 
-fun String.capitalizeFirst(): String {
-    return this.replaceFirstChar { it.uppercase() }
-}
+fun String.capitalizeFirst(): String = this.replaceFirstChar { it.uppercase() }
 
 // ==================== RETRY HELPER ====================
 
@@ -61,14 +59,9 @@ suspend fun <T> retryWithBackoff(
 
 // ==================== RESULT EXTENSIONS ====================
 
-inline fun <T, R> Result<T>.mapSuccess(transform: (T) -> R): Result<R> {
-    return this.map(transform)
-}
+inline fun <T, R> Result<T>.mapSuccess(transform: (T) -> R): Result<R> = this.map(transform)
 
-inline fun <T> Result<T>.handle(
-    onSuccess: (T) -> Unit,
-    onFailure: (Throwable) -> Unit
-) {
+inline fun <T> Result<T>.handle(onSuccess: (T) -> Unit, onFailure: (Throwable) -> Unit) {
     this.onSuccess(onSuccess)
     this.onFailure(onFailure)
 }

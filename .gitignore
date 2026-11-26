@@ -46,4 +46,4 @@ caches/
 daemon/
 kotlin-profile/
 native/
-wrapper/
+# wrapper/ dihapus: gradle/wrapper wajib ter-commit agar ./gradlew jalan di CI

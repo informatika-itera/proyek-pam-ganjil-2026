@@ -12,11 +12,12 @@ import platform.Foundation.NSUserDomainMask
  */
 actual class DataStoreFactory {
     actual fun producePath(): String {
-        val paths = NSSearchPathForDirectoriesInDomains(
-            directory = NSDocumentDirectory,
-            domainMask = NSUserDomainMask,
-            expandTilde = true
-        )
+        val paths =
+            NSSearchPathForDirectoriesInDomains(
+                directory = NSDocumentDirectory,
+                domainMask = NSUserDomainMask,
+                expandTilde = true
+            )
         return requireNotNull(paths.firstOrNull() as? String) {
             "Tidak bisa menemukan Documents directory di iOS"
         }

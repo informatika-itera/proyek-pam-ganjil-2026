@@ -6,18 +6,16 @@ import com.example.noteai.domain.model.NoteCategory
 import com.example.noteai.domain.model.NoteColor
 import kotlinx.datetime.Instant
 
-fun NoteEntity.toDomain(): Note {
-    return Note(
-        id = id,
-        title = title,
-        content = content,
-        category = NoteCategory.fromString(category),
-        color = NoteColor.fromString(color),
-        isPinned = is_pinned == 1L,
-        createdAt = Instant.fromEpochMilliseconds(created_at),
-        updatedAt = Instant.fromEpochMilliseconds(updated_at)
-    )
-}
+fun NoteEntity.toDomain(): Note = Note(
+    id = id,
+    title = title,
+    content = content,
+    category = NoteCategory.fromString(category),
+    color = NoteColor.fromString(color),
+    isPinned = is_pinned == 1L,
+    createdAt = Instant.fromEpochMilliseconds(created_at),
+    updatedAt = Instant.fromEpochMilliseconds(updated_at)
+)
 
 data class NoteEntityValues(
     val title: String,
@@ -29,18 +27,14 @@ data class NoteEntityValues(
     val updatedAt: Long
 )
 
-fun Note.toEntityValues(): NoteEntityValues {
-    return NoteEntityValues(
-        title = title,
-        content = content,
-        category = category.name,
-        color = color.name,
-        isPinned = if (isPinned) 1L else 0L,
-        createdAt = createdAt.toEpochMilliseconds(),
-        updatedAt = updatedAt.toEpochMilliseconds()
-    )
-}
+fun Note.toEntityValues(): NoteEntityValues = NoteEntityValues(
+    title = title,
+    content = content,
+    category = category.name,
+    color = color.name,
+    isPinned = if (isPinned) 1L else 0L,
+    createdAt = createdAt.toEpochMilliseconds(),
+    updatedAt = updatedAt.toEpochMilliseconds()
+)
 
-fun List<NoteEntity>.toDomainList(): List<Note> {
-    return map { it.toDomain() }
-}
+fun List<NoteEntity>.toDomainList(): List<Note> = map { it.toDomain() }
