@@ -31,28 +31,14 @@ Project ini bertujuan untuk:
 | **Jumlah Anggota** | 1 - 3 mahasiswa per kelompok |
 | **Pembentukan** | Mahasiswa bebas memilih anggota kelompok |
 | **Peran** | Setiap anggota harus berkontribusi (terlihat di Git commits) |
-| **Penilaian** | Nilai kelompok sama, kecuali ada bukti kontribusi tidak merata |
+| **Penilaian** | Individu: paket story-mu, tes lisan per fase, dan Demo Day (lihat bagian Penilaian) |
 
-### Pembagian Tugas yang Disarankan
+### Pembagian Tugas: Satu Mahasiswa, Satu Paket
 
-**Untuk Kelompok 2 Orang:**
-| Anggota | Tanggung Jawab |
-|---------|----------------|
-| Anggota 1 | Domain + Data layer, Database, API |
-| Anggota 2 | Presentation layer, UI/UX, Testing |
-
-**Untuk Kelompok 3 Orang:**
-| Anggota | Tanggung Jawab |
-|---------|----------------|
-| Anggota 1 | Domain layer, Use Cases, Business Logic |
-| Anggota 2 | Data layer, Database, API Integration |
-| Anggota 3 | Presentation layer, UI/UX, Navigation |
-
-### ⚠️ Penting!
-- **SETIAP anggota WAJIB** memiliki commit di repository
-- Commit harus **meaningful** (bukan hanya edit spasi/komentar)
-- Jika ada anggota yang tidak berkontribusi, laporkan ke dosen
-- Git history akan diperiksa untuk verifikasi kontribusi
+Setiap sprint terdiri dari paket A, B, dan C, masing-masing 4 poin. Kelompok 1 orang mengerjakan paket A (inti
+aplikasi), 2 orang paket A dan B, 3 orang paket A, B, dan C. Setiap anggota memegang satu paket, dan story Final
+dikerjakan setiap anggota untuk bagiannya sendiri, sehingga bobot setiap mahasiswa sama (15 poin) berapa pun ukuran
+kelompoknya. Issue paketmu sudah di-assign ke namamu.
 
 ---
 
@@ -85,7 +71,7 @@ Project ini bertujuan untuk:
 
 ### Step 2: Terima Undangan Repo Kelompok
 
-Setelah dosen menyetujui studi kasus, repo kelompok dibuat otomatis di org `informatika-itera`
+Setelah memilih studi kasus, tekan **Buat repo kelompok** di portal. Repo kelompok dibuat otomatis di org `informatika-itera`
 (misalnya `proyek-pam-ganjil-2026-rb-07`) dan setiap anggota diundang sebagai kolaborator. Terima undangannya dari
 email GitHub atau dari tautan di halaman Proyek. Tidak perlu fork.
 
@@ -139,26 +125,17 @@ berakhir, kondisi `main` dipotret (tag `snap/<milestone>/<kode>`) untuk ditinjau
 
 ---
 
-## 📊 Rubrik Penilaian
+## 📊 Penilaian
 
-### Sprint 1-5 (masing-masing 5%)
+Proyek bernilai **60% dari nilai akhir** mata kuliah:
 
-| Kriteria | Bobot | Deskripsi |
-|----------|-------|-----------|
-| Completeness | 40% | Semua deliverables terpenuhi |
-| Code Quality | 30% | Clean code, proper naming, comments |
-| Git Usage | 20% | Commit messages, branching |
-| Timeliness | 10% | Dikumpulkan tepat waktu |
+| Komponen | Bobot | Cara menilai |
+|----------|-------|--------------|
+| Tes lisan 1–3 (sesi refleksi setiap fase) | 3 × 10% | Rubrik tes lisan 4 level: menjelaskan kode, kualitas kode, alasan desain, kedalaman refleksi |
+| Demo Day (video YouTube) | 25% | Rubrik tes lisan final: + fungsionalitas dan fitur AI |
+| Laporan hasil proyek | 5% | Persentase poin story paketmu yang selesai |
 
-### UAS Demo Day (35%)
-
-| Kriteria | Bobot | Deskripsi |
-|----------|-------|-----------|
-| App Functionality | 30% | Fitur berjalan dengan baik |
-| Code Quality | 20% | Arsitektur, best practices |
-| Demo & Presentation | 25% | Kemampuan presentasi |
-| Technical Depth | 15% | Pemahaman teknis |
-| Q&A | 10% | Menjawab pertanyaan |
+Quality gate dan jurnal refleksi di PR **tidak dinilai**. Rincian lengkap ada di halaman Panduan › Penilaian di portal.
 
 ---
 

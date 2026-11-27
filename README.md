@@ -130,7 +130,7 @@ composeApp/src/
 |-----------|--------|
 | Jumlah anggota | **1–3 mahasiswa** per kelompok, dibentuk di portal Kuliah Pak Habib |
 | Prasyarat | 10 materi (P1–P10) tuntas di portal |
-| Repo | Dibuat otomatis di org `informatika-itera` setelah studi kasus disetujui dosen, misalnya `proyek-pam-ganjil-2026-rb-07` |
+| Repo | Dibuat di org `informatika-itera` saat kelompok menekan **Buat repo kelompok** di portal, misalnya `proyek-pam-ganjil-2026-rb-07` |
 | Tema | Studi kasus kelompok, ditulis di `docs/TEMA.md` |
 | Story | Issue di repo kelompok, satu penanggung jawab per story, dikelompokkan per milestone |
 
