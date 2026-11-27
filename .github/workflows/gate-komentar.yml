@@ -1,5 +1,5 @@
-# Menulis/memperbarui satu komentar hasil gate di PR. Berjalan di konteks repo tujuan (workflow_run) dan
-# TIDAK checkout kode fork: hanya membaca artefak hasil.json lalu merendernya dengan skrip dari branch utama.
+# Menulis/memperbarui satu komentar hasil gate di PR. Berjalan di konteks main (workflow_run) dan TIDAK checkout
+# kode PR: hanya membaca artefak hasil.json lalu merendernya dengan skrip dari branch utama.
 name: gate-komentar
 
 on:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   komentar:
     if: github.event.workflow_run.event == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pam-gate]
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           PR=$(tr -dc '0-9' < gate-hasil/pr.txt | head -c 8)
           [ -n "$PR" ] || { echo "nomor PR tidak valid"; exit 1; }
-          # Cocokkan nomor PR dengan commit run ini: artefak dari fork tidak bisa mengarahkan komentar ke PR lain.
+          # Cocokkan nomor PR dengan commit run ini: artefak PR tidak bisa mengarahkan komentar ke PR lain.
           HEAD=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
           [ "$HEAD" = "$SHA_RUN" ] || { echo "PR #$PR sudah punya commit lebih baru; lewati"; exit 0; }
           python3 quality/komentar.py gate-hasil/hasil.json "https://github.com/$REPO/blob/${{ github.event.repository.default_branch }}/docs/aturan" > komentar.md

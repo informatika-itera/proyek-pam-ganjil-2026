@@ -1,5 +1,5 @@
 """Ubah hasil.json gate menjadi komentar PR (Markdown). Dijalankan oleh workflow tepercaya (workflow_run),
-TIDAK menjalankan kode dari fork. Isi hasil.json berasal dari job PR, jadi diperlakukan sebagai data tidak tepercaya.
+TIDAK menjalankan kode dari PR. Isi hasil.json berasal dari job PR, jadi diperlakukan sebagai data tidak tepercaya.
 
 Pemakaian: python3 quality/komentar.py <hasil.json> <url-dasar-docs> > komentar.md
 """
@@ -16,7 +16,7 @@ peta = json.load(open(__file__.replace("komentar.py", "pemicu.json")))
 
 
 def aman(s, n: int = 120) -> str:
-    """Teks dari fork: buang karakter Markdown/HTML berbahaya dan netralkan mention."""
+    """Teks dari PR: buang karakter Markdown/HTML berbahaya dan netralkan mention."""
     s = re.sub(r"[\r\n\t]+", " ", str(s))[:n]
     s = re.sub(r"[<>`|*_\[\]\\]", "", s)
     return s.replace("@", "@​")

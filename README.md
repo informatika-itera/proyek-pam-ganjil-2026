@@ -124,30 +124,29 @@ composeApp/src/
 - Xcode 15+ (untuk iOS)
 - JDK 17+
 
-### 👥 Ketentuan Kelompok
+### 👥 Kelompok & Repo
 
 | Ketentuan | Detail |
 |-----------|--------|
-| Jumlah Anggota | **1 - 3 mahasiswa** per kelompok |
-| Format Branch | `project/[NIM-NIM-...]-[NamaAplikasi]` |
+| Jumlah anggota | **1–3 mahasiswa** per kelompok, dibentuk di portal Kuliah Pak Habib |
+| Prasyarat | 10 materi (P1–P10) tuntas di portal |
+| Repo | Dibuat otomatis di org `informatika-itera` setelah studi kasus disetujui dosen, misalnya `proyek-pam-ganjil-2026-rb-07` |
+| Tema | Studi kasus kelompok, ditulis di `docs/TEMA.md` |
+| Story | Issue di repo kelompok, satu penanggung jawab per story, dikelompokkan per milestone |
 
-**Contoh Branch:**
-- Individu: `project/121140001-TodoMaster`
-- 2 orang: `project/121140003-121140004-FitnessApp`
-- 3 orang: `project/121140007-121140008-121140009-StudyPlanner`
+Tidak perlu fork. Setelah repo dibuat, setiap anggota menerima undangan kolaborator dari GitHub (cek email atau
+`https://github.com/informatika-itera/<nama-repo>/invitations`).
 
 ### Setup
 
-1. **Fork & Clone repository**
+1. **Clone repo kelompok & buat branch per story**
    ```bash
-   # 1 orang fork, lalu invite anggota lain sebagai collaborator
-   # Semua anggota clone dari repo yang di-fork
-   git clone https://github.com/USERNAME_FORK/Pryk-PAM.git
-   cd Pryk-PAM
-
-   # Buat branch project kelompok
-   git checkout -b project/121140003-121140004-FitnessApp
+   git clone https://github.com/informatika-itera/<nama-repo>.git
+   cd <nama-repo>
+   git switch -c s0-2-crud-transaksi     # satu branch untuk satu story
    ```
+   Pastikan `git config user.email` sama dengan email yang terdaftar di akun GitHub-mu agar commit tercatat
+   sebagai kontribusimu.
 
 2. **Setup `local.properties`**
 
@@ -196,40 +195,16 @@ composeApp/src/
 ./gradlew :composeApp:testDebugUnitTest
 ```
 
-## 📝 Tugas Mahasiswa
+## 📝 Alur Kerja Proyek
 
-### Sprint 1: Foundation
-- [ ] Clone dan setup project
-- [ ] Pahami struktur folder
-- [ ] Modifikasi tema/warna
+1. Milestone dibuka di tanggal yang ditetapkan dosen; story milestone itu muncul sebagai issue yang di-assign ke
+   penanggung jawabnya.
+2. Kerjakan story di branch sendiri, lalu buka pull request ke `main` dengan `Closes #<nomor issue>` di deskripsi.
+3. PR digabung bila status **`kuliah/syarat`** hijau (anggota lain approve, dan syarat lain yang ditampilkan di PR).
+4. Pantau kemajuan, umpan balik, dan story di halaman **Proyek** portal.
 
-### Sprint 2: Core Features
-- [ ] Tambahkan field baru di Note (misal: priority, dueDate)
-- [ ] Implementasi fitur kategori/tags
-- [ ] Tambahkan validasi input
-
-### Sprint 3: Advanced Features
-- [ ] Implementasi search dengan debounce
-- [ ] Tambahkan filter dan sort
-- [ ] Implementasi offline-first
-
-### Sprint 4: AI & Polish
-- [ ] Integrasikan fitur AI baru
-- [ ] UI polish dan animasi
-- [ ] Tambahkan unit tests
-
-### Sprint 5: Final
-- [ ] Bug fixes
-- [ ] Dokumentasi
-- [ ] Prepare demo
-
-## 🤝 Contributing
-
-1. Fork repository
-2. Buat branch fitur (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push ke branch (`git push origin feature/AmazingFeature`)
-5. Buat Pull Request
+Branch `main` dilindungi: tidak bisa push langsung, force-push, atau dihapus. Berkas di `.github/`, `quality/`,
+dan konfigurasi build hanya bisa diubah dengan persetujuan dosen.
 
 ## 📄 License
 

@@ -77,49 +77,34 @@ Project ini bertujuan untuk:
 
 ## 🚀 Langkah Memulai Project
 
-### Step 1: Fork Repository (1 Orang per Kelompok)
+### Step 1: Bentuk Kelompok di Portal
 
-> **📝 Untuk Kelompok:** Cukup **1 orang saja** yang fork. Anggota lain akan di-invite sebagai collaborator.
+1. Tuntaskan 10 materi (P1–P10) di portal Kuliah Pak Habib.
+2. Tautkan akun GitHub di menu **Akun GitHub**.
+3. Bentuk kelompok (1–3 orang) dan pilih studi kasus di halaman **Proyek**.
 
-1. Buka repository template di GitHub
-2. Klik tombol **Fork** di kanan atas
-3. Pilih akun GitHub Anda sebagai destination
-4. Tunggu proses fork selesai
+### Step 2: Terima Undangan Repo Kelompok
 
-**Untuk Kelompok - Invite Anggota Lain:**
-1. Buka repository yang sudah di-fork
-2. Pergi ke **Settings > Collaborators > Add people**
-3. Masukkan username GitHub anggota kelompok
-4. Anggota lain akan menerima invitation via email
-
-### Step 2: Clone Repository (Semua Anggota)
+Setelah dosen menyetujui studi kasus, repo kelompok dibuat otomatis di org `informatika-itera`
+(misalnya `proyek-pam-ganjil-2026-rb-07`) dan setiap anggota diundang sebagai kolaborator. Terima undangannya dari
+email GitHub atau dari tautan di halaman Proyek. Tidak perlu fork.
 
 ```bash
-# Clone repository yang sudah di-fork (SEMUA anggota kelompok)
-git clone git@github.com:informatika-itera/proyek-pam-ganjil-2026.git
-
-# Masuk ke folder project
-cd proyek-pam-ganjil-2026
+git clone https://github.com/informatika-itera/<nama-repo>.git
+cd <nama-repo>
 ```
 
-### Step 3: Buat Branch Project Kelompok
+### Step 3: Kerjakan Story di Branch Sendiri
 
-**PENTING**: Jangan langsung bekerja di branch `main`!
+**PENTING**: `main` dilindungi. Semua perubahan masuk lewat pull request.
 
 ```bash
-# Format: project/[NIM-NIM-...]-[NamaAplikasi]
-
-# Contoh Individu (1 orang):
-git checkout -b project/121140001-TodoMaster
-
-# Contoh Kelompok 2 orang:
-git checkout -b project/121140003-121140004-FitnessApp
-
-# Contoh Kelompok 3 orang:
-git checkout -b project/121140007-121140008-121140009-StudyPlanner
+git switch -c s0-2-crud-transaksi      # satu branch untuk satu story
+# ... kerjakan, commit kecil-kecil ...
+git push -u origin s0-2-crud-transaksi
 ```
 
-> **📝 Note:** NIM diurutkan dari kecil ke besar, dipisahkan dengan dash (-)
+Buka pull request ke `main` dan tulis `Closes #<nomor issue story>` di deskripsinya.
 
 ### Step 4: Setup API Key
 
@@ -146,58 +131,11 @@ GEMINI_API_KEY=your_api_key_here
 
 ---
 
-## 📅 Timeline Project (Sprint-based)
+## 📅 Milestone
 
-| Minggu | Sprint | Deliverables | Bobot |
-|--------|--------|--------------|-------|
-| 11 | Sprint 1: Foundation | Setup repo, Clean Architecture, DI, CI | 5% |
-| 12 | Sprint 2: Core Features | 3+ screens, navigation, CRUD, local storage | 5% |
-| 13 | Sprint 3: Advanced | Search, API/enhanced, offline, bonus feature | 5% |
-| 14 | Sprint 4: Polish | Bug fixes, UI polish, 10+ tests, coverage | 5% |
-| 15 | Sprint 5: Final | Demo ready, slides, APK, README | 5% |
-| 16 | UAS | Live demo, Q&A, presentation | 35% |
-
-**Total Bobot Project: 60%**
-
----
-
-## 📝 Deliverables Setiap Sprint
-
-### Sprint 1: Foundation (Minggu 11)
-- [ ] Repository GitHub sudah di-fork dan branch dibuat
-- [ ] Project bisa di-build tanpa error
-- [ ] Memahami struktur folder Clean Architecture
-- [ ] Koin DI sudah berjalan
-- [ ] Minimal 1 commit meaningful
-
-### Sprint 2: Core Features (Minggu 12)
-- [ ] Minimal 3 screens sudah diimplementasi
-- [ ] Navigation antar screen berfungsi
-- [ ] CRUD operation berjalan
-- [ ] Data tersimpan di local storage (SQLDelight)
-- [ ] Minimal 5 commits
-
-### Sprint 3: Advanced Features (Minggu 13)
-- [ ] Search dengan debounce
-- [ ] Filter dan sort data
-- [ ] Integrasi API atau enhanced local features
-- [ ] Offline support (cache-first)
-- [ ] 1+ bonus feature
-
-### Sprint 4: Polish & Testing (Minggu 14)
-- [ ] Semua bugs fixed
-- [ ] UI konsisten dan polished
-- [ ] 10+ unit tests
-- [ ] 3+ UI tests
-- [ ] 50%+ code coverage
-
-### Sprint 5: Final Preparation (Minggu 15)
-- [ ] Aplikasi stabil tanpa crash
-- [ ] Slide presentasi siap
-- [ ] Demo script disiapkan
-- [ ] Release APK dibuat
-- [ ] README lengkap
-- [ ] Video backup demo
+Milestone dan tanggalnya ditetapkan di portal (halaman **Proyek**) dan muncul sebagai milestone GitHub di repo
+kelompok. Saat milestone dibuka, setiap story-nya menjadi issue dengan satu penanggung jawab. Saat milestone
+berakhir, kondisi `main` dipotret (tag `snap/<milestone>/<kode>`) untuk ditinjau dosen dan bahan tes lisan.
 
 ---
 

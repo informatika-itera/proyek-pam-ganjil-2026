@@ -1,11 +1,12 @@
 # Quality gate (pemicu pembelajaran, proposal SATRIA 2026): detekt, ktlint, Kover, Konsist, unit test.
-# Berjalan untuk setiap PR ke branch kelompok project/*. Formatif: hasilnya tidak masuk nilai.
-# Keamanan: event pull_request (token read-only, tanpa secrets). Komentar ditulis gate-komentar.yml.
+# Berjalan untuk setiap PR ke main repo kelompok. Formatif: hasilnya tidak masuk nilai.
+# Runner: self-hosted berlabel pam-gate (container sekali pakai, JDK 17 + Android SDK + cache Gradle bawaan image).
+# Keamanan: token read-only, tanpa secrets. PR yang mengubah berkas ini ditandai platform & perlu keputusan dosen.
 name: gate
 
 on:
   pull_request:
-    branches: ['project/**']
+    branches: [main]
 
 permissions:
   contents: read
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   quality-gate:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, pam-gate]
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -29,13 +30,6 @@ jobs:
         run: |
           git diff "$BASE"...HEAD > /tmp/pr.diff || true
           git checkout "$BASE" -- quality/ build.gradle.kts settings.gradle.kts .editorconfig
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - uses: gradle/actions/setup-gradle@v4
 
       - name: Jalankan pemeriksaan
         # --continue: semua alat tetap jalan walau satu gagal, agar umpan balik lengkap dalam satu putaran.
