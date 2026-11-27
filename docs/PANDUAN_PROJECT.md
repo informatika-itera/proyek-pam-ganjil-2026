@@ -96,10 +96,10 @@ Project ini bertujuan untuk:
 
 ```bash
 # Clone repository yang sudah di-fork (SEMUA anggota kelompok)
-git clone git@github.com:informatika-itera/Proyek-Pengembangan-Aplikasi-Mobile.git
+git clone git@github.com:informatika-itera/proyek-pam-ganjil-2026.git
 
 # Masuk ke folder project
-cd Proyek-Pengembangan-Aplikasi-Mobile
+cd proyek-pam-ganjil-2026
 ```
 
 ### Step 3: Buat Branch Project Kelompok
